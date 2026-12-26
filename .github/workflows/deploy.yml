@@ -24,16 +24,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Setup node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           cache: npm
       - run: npm ci
       - run: mkdir -p gh-pages cache
       - name: cache film descriptions
         id: cache-film-desciptions
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: cache
           key: v2
@@ -45,8 +45,8 @@ jobs:
             --markdown "$(sed 's#\(\[Subscribe\]\)(https:#\1(webcal:#g' < README.md)" \
             --no-corners \
             --output gh-pages/index.html
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: gh-pages
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
